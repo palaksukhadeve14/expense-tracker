@@ -1,5 +1,5 @@
-import { Trash2 } from "lucide-react";
-export default function TransactionItem({transaction,onDeleteTransaction}){
+import { Trash2,Pencil } from "lucide-react";
+export default function TransactionItem({transaction,onDeleteTransaction,onEditTransaction}){
    const formatter = new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR"
@@ -25,6 +25,9 @@ export default function TransactionItem({transaction,onDeleteTransaction}){
                      className="shrink-0 rounded-lg bg-[#e69a9a]/10 p-2 text-[#e69a9a] transition hover:bg-[#e69a9a]/20"
     title="Delete transaction" aria-label={`Delete ${transaction.title}`}>
                     <Trash2 size={18}/>
+                </button>
+                <button onClick={()=>onEditTransaction(transaction)} title="Edit transaction" className="shrink-0 rounded-lg bg-[#a78bfa]/10 p-2 text-[#a78bfa] transition hover:bg-[#a78bfa]/20" aria-label={`Edit ${transaction.title}`}>
+                    <Pencil size={18} />
                 </button>
             </div>
         </section>
