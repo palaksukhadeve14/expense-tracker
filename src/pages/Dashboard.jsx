@@ -10,12 +10,20 @@ export default function Dashboard(){
 const addTransaction=(transaction)=>{
     setTransactions((prev)=>[...prev,transaction]);
 }
+
+const deleteTransaction=(id)=>{
+    setTransactions((prev)=>{
+        return prev.filter((transaction)=>{
+            return transaction.id!=id;
+        });
+    })
+    }
     return(
         <div className="min-h-screen bg-[#090909] text-[#f5f5f5]" >
         <Header />
         <Summary transactions={transactions}/>
         <TransactionForm onAddTransaction={addTransaction} />
-        <TransactionList transactions={transactions} />
+        <TransactionList transactions={transactions} onDeleteTransaction={deleteTransaction} />
         </div>
     )
 }
