@@ -30,31 +30,21 @@ The application provides a simple dashboard with transaction management, search,
 ## Project Structure
 
 ```text
-expense-tracker/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── Summary.jsx
-│   │   ├── SummaryCard.jsx
-│   │   ├── TransactionForm.jsx
-│   │   ├── TransactionFilters.jsx
-│   │   ├── TransactionList.jsx
-│   │   └── TransactionItem.jsx
-│   │
-│   ├── pages/
-│   │   └── Dashboard.jsx
-│   │
-│   ├── utils/
-│   │   └── calculations.js
-│   │
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-│
-├── package.json
-└── README.md
+src/
+├── components/
+│   ├── Header.jsx
+│   ├── Summary.jsx
+│   ├── SummaryCard.jsx
+│   ├── TransactionForm.jsx
+│   ├── TransactionFilters.jsx
+│   ├── TransactionList.jsx
+│   └── TransactionItem.jsx
+├── pages/
+│   └── Dashboard.jsx
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
 ```
 
 ## Getting Started
