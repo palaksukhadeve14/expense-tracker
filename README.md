@@ -1,5 +1,8 @@
 # Expense Tracker
 
+After building apps like doculens-ai and NextFrame(build during a hackathon) , I realized one thing that I need to clear my basics +.
+So this was built to learn and understand the concepts more clearly
+
 A responsive personal expense tracker built with **React and Vite** to help users manage their income and expenses, monitor their balance, and keep track of their transactions.
 
 The application provides a simple dashboard with transaction management, search, category filtering, and persistent data storage using the browser's LocalStorage.
