@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function TransactionForm({ onAddTransaction, editingTransaction, updateTransaction,clearEditingTransaction }) {
+export default function TransactionForm({ onAddTransaction, editingTransaction, updateTransaction, clearEditingTransaction }) {
     const [formData, setFormData] = useState({
         title: "",
         amount: "",
@@ -35,18 +35,18 @@ export default function TransactionForm({ onAddTransaction, editingTransaction, 
             updateTransaction(updatedTransaction);
             clearEditingTransaction();
         }
-        else{
-        const newTransaction = {
-            id: crypto.randomUUID(),
-            title: formData.title,
-            amount: numericAmount,
-            type: formData.type,
-            category: formData.category,
-            date: formData.date
-        }
+        else {
+            const newTransaction = {
+                id: crypto.randomUUID(),
+                title: formData.title,
+                amount: numericAmount,
+                type: formData.type,
+                category: formData.category,
+                date: formData.date
+            }
 
-        onAddTransaction(newTransaction);
-    }
+            onAddTransaction(newTransaction);
+        }
         setFormData({
             title: "",
             amount: "",
@@ -56,6 +56,20 @@ export default function TransactionForm({ onAddTransaction, editingTransaction, 
         });
         setError("");
     }
+
+    const handleCancel=()=>{
+        clearEditingTransaction();
+        setFormData({
+            title:"",
+            amount:"",
+            type:"expense",
+            category:"",
+            date:""
+        });
+        setError("");
+    }
+
+
     useEffect(() => {
         if (editingTransaction) {
             setFormData({
@@ -66,9 +80,11 @@ export default function TransactionForm({ onAddTransaction, editingTransaction, 
     }, [editingTransaction])
     return (
         <section className="mx-6 my-6 rounded-2xl border border-[#303038] bg-[#19191f] p-6">
-            <h2 className="mb-6 text-lg font-semibold text-[#f5f5f5]">Add Transaction</h2>
-            <form onSubmit={handleSubmit} className="grid gap-5">
-                <div className="flex flex-col gap-2">
+            <h2 className="mb-6 text-lg font-semibold text-[#f5f5f5]">
+                {editingTransaction ? "Edit Transaction" : "Add Transaction"}
+            </h2>
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div className="flex flex-col gap-2 md:col-span-2">
                     <label htmlFor="title" className="text-sm text-[#b4b4be]">Title</label>
                     <input value={formData.title} onChange={handleChange} id="title" name="title" type="text" placeholder="e.g. Monthly salary"
                         className="rounded-lg border border-[#303038] bg-[#22222a] px-4 py-3 text-[#f5f5f5] outline-none focus:border-[#a78bfa]" />
@@ -92,7 +108,7 @@ export default function TransactionForm({ onAddTransaction, editingTransaction, 
                     <label htmlFor="category" className="text-sm text-[#b4b4be]">Category</label>
                     <select value={formData.category} onChange={handleChange} id="category" name="category"
                         className="rounded-lg border border-[#303038] bg-[#22222a] px-4 py-3 text-[#f5f5f5] outline-none focus:border-[#a78bfa]">
-                        <option value="">Select category</option>
+                        <option value="">Select Categorys</option>
                         <option value="food">Food</option>
                         <option value="transport">Transport</option>
                         <option value="shopping">Shopping</option>
@@ -100,6 +116,7 @@ export default function TransactionForm({ onAddTransaction, editingTransaction, 
                         <option value="entertainment">Entertainment</option>
                         <option value="health">Health</option>
                         <option value="education">Education</option>
+                        <option value="salary">Salary</option>
                         <option value="other">Other</option>
                     </select>
                 </div>
@@ -109,10 +126,19 @@ export default function TransactionForm({ onAddTransaction, editingTransaction, 
                         className="rounded-lg border border-[#303038] bg-[#22222a] px-4 py-3 text-[#f5f5f5] outline-none focus:border-[#a78bfa]" />
                 </div>
                 {error && (
-                    <p className="mb-4 text-lg text-[#e69a9a]">{error}</p>
+                    <p className="mb-4 text-lg text-[#e69a9a] md:col-span-2">{error}</p>
                 )}
                 <button type="submit"
-                    className="rounded-lg bg-[#a78bfa] px-4 py-3 font-medium text-[#090909] transition hover:bg-[#9275e8]">{editingTransaction?"Edit Transaction":"Add Transaction"}</button>
+                    className="rounded-lg bg-[#a78bfa] px-4 py-3 font-medium text-[#090909] transition hover:bg-[#9275e8] md:col-span-2">{editingTransaction ? "Edit Transaction" : "Add Transaction"}</button>
+                {
+                    editingTransaction &&
+                    (
+                        <button
+                        type="button"
+                        onClick={handleCancel}
+                        className="rounded-lg border border-[#303038] bg-[#22222a] px-4 py-3 font-medium text-[#b4b4be] transition hover:bg-[#303038] md:col-span-2">Cancel Editing</button>
+                    )
+                }
             </form>
         </section>
     )
